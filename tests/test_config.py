@@ -2,6 +2,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+
 sys.path.insert(0, str(Path(__file__).parents[1] / "src"))
 from privacyflow.config import ConfigError, load_config, rotation_plan
 

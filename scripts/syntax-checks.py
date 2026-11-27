@@ -90,7 +90,7 @@ def check_javascript(root: Path, results: Results) -> None:
         return
     failures = []
     for path, _rel in files:
-        proc = subprocess.run([node, "--check", str(path)], capture_output=True, text=True)
+        proc = subprocess.run([node, "--check", str(path)], check=False, capture_output=True, text=True)
         if proc.returncode != 0:
             failures.append(f"{path.relative_to(root).as_posix()}: {proc.stderr.strip()}")
     if failures:
@@ -107,7 +107,7 @@ def check_python_compile(root: Path, results: Results) -> None:
     failures = []
     for directory in dirs:
         proc = subprocess.run([sys.executable, "-m", "compileall", "-q", str(directory)],
-                              capture_output=True, text=True)
+                              check=False, capture_output=True, text=True)
         if proc.returncode != 0:
             failures.append(f"{directory.relative_to(root).as_posix()}: "
                             f"{(proc.stdout + proc.stderr).strip()[:300]}")
@@ -191,7 +191,7 @@ def check_shell(root: Path, results: Results) -> None:
     for _path, rel in files:
         # Use a repo-relative POSIX path: Git Bash on Windows cannot open a
         # native Windows absolute path such as C:\... .
-        proc = subprocess.run([bash, "-n", rel], cwd=str(root), capture_output=True, text=True)
+        proc = subprocess.run([bash, "-n", rel], check=False, cwd=str(root), capture_output=True, text=True)
         if proc.returncode != 0:
             failures.append(f"{rel}: {proc.stderr.strip()}")
     if failures:
@@ -234,7 +234,7 @@ def check_cli_smoke(root: Path, results: Results) -> None:
         if not cwd.is_dir():
             failures.append(f"{label}: working directory missing ({cwd})")
             continue
-        proc = subprocess.run(cmd, cwd=str(cwd), capture_output=True, text=True, env=env)
+        proc = subprocess.run(cmd, check=False, cwd=str(cwd), capture_output=True, text=True, env=env)
         if proc.returncode != 0:
             output = (proc.stdout + proc.stderr).strip().replace("\n", " ")[:300]
             failures.append(f"{label}: exit {proc.returncode}: {output}")

@@ -233,9 +233,8 @@ def validate_wireguard_profile(path: str | Path) -> None:
         _validate_endpoint(peer["endpoint"].strip(), profile_path.name)
         _validate_addresses(peer["allowedips"].strip(), "Peer.AllowedIPs", profile_path.name, network=True)
         keepalive = peer.get("persistentkeepalive", "").strip()
-        if keepalive:
-            if not keepalive.isdecimal() or not 0 <= int(keepalive) <= 65535:
-                raise ConfigError(f"{profile_path.name} Peer #{peer_number} has invalid PersistentKeepalive")
+        if keepalive and (not keepalive.isdecimal() or not 0 <= int(keepalive) <= 65535):
+            raise ConfigError(f"{profile_path.name} Peer #{peer_number} has invalid PersistentKeepalive")
 
 
 def rotation_plan(config: PrivacyflowConfig) -> list[dict[str, str | int]]:

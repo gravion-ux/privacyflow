@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
+
 sys.path.insert(0, str(Path(__file__).parents[1] / "src"))
 import privacyflow
 from privacyflow.cli import main
@@ -64,7 +65,11 @@ class PrivacyflowPublicApiTests(unittest.TestCase):
             self.assertTrue(hasattr(privacyflow, name))
 
     def test_the_exported_functions_are_the_config_module_functions(self):
-        from privacyflow.config import load_config, rotation_plan, validate_wireguard_profile
+        from privacyflow.config import (
+            load_config,
+            rotation_plan,
+            validate_wireguard_profile,
+        )
         self.assertIs(privacyflow.load_config, load_config)
         self.assertIs(privacyflow.rotation_plan, rotation_plan)
         self.assertIs(privacyflow.validate_wireguard_profile, validate_wireguard_profile)

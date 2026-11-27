@@ -1,8 +1,11 @@
 from __future__ import annotations
+
 import argparse
 import json
 import sys
+
 from .config import ConfigError, load_config, rotation_plan
+
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="privacyflow", description="Privacyflow profile validation and safe rotation planning")

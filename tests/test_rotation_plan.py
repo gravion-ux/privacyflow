@@ -2,8 +2,14 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+
 sys.path.insert(0, str(Path(__file__).parents[1] / "src"))
-from privacyflow.config import ConfigError, PrivacyflowConfig, load_config, rotation_plan
+from privacyflow.config import (
+    ConfigError,
+    PrivacyflowConfig,
+    load_config,
+    rotation_plan,
+)
 
 PROFILE = """[Interface]\nPrivateKey = AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=\nAddress = 10.0.0.2/32\n[Peer]\nPublicKey = ICEiIyQlJicoKSorLC0uLzAxMjM0NTY3ODk6Ozw9Pj8=\nEndpoint = vpn.example.net:51820\nAllowedIPs = 0.0.0.0/0, ::/0\n"""
 
